@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-asphalt: #161d24;
+  --color-asphalt-soft: #26313c;
+  --color-road-canvas: #f7f8fa;
+  --color-signal-amber: #f5b400;
+  --color-signal-red: #d62828;
+  --color-signal-green: #147d43;
+  --color-sign-blue: #1652a8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-road-canvas);
+    color: var(--color-asphalt);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-signal-amber);
+    outline-offset: 2px;
+  }
+}
+
+/* Crisp transit zebra crossing divider band */
+.zebra-band {
+  height: 12px;
+  background-image: repeating-linear-gradient(
+    -55deg,
+    #161d24 0px,
+    #161d24 18px,
+    #ffffff 18px,
+    #ffffff 36px
+  );
+}
+
+/* Subtle horizontal crosswalk stripe pattern */
+.zebra-stripe-amber {
+  height: 8px;
+  background-image: repeating-linear-gradient(
+    -60deg,
+    #161d24 0px,
+    #161d24 16px,
+    #f5b400 16px,
+    #f5b400 32px
+  );
+}
+
+/* Dashed road lane divider */
+.lane-divider {
+  background-image: linear-gradient(to right, #94a3b8 52%, transparent 48%);
+  background-size: 24px 2px;
+  background-repeat: repeat-x;
+  height: 2px;
+}
+
+/* 3D flip card mechanics for road signs */
+.flip-stage {
+  perspective: 1100px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Gentle vehicle & pedestrian motion on the traffic demo */
+@keyframes driveAcross {
+  0% {
+    transform: translateX(-140px);
+  }
+  100% {
+    transform: translateX(calc(100% + 140px));
+  }
+}
+
+.traffic-vehicle-moving {
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes walkStride {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.pedestrian-step {
+  animation: walkStride 0.45s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flip-inner {
+    transition: transform 0.01ms;
+  }
+  .pedestrian-step {
+    animation: none;
+  }
+  .traffic-vehicle-moving {
+    transition: none;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .print-certificate {
+    box-shadow: none !important;
+    border: 2px solid #161d24 !important;
+  }
+}

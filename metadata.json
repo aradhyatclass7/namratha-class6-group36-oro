@@ -1,0 +1,6 @@
+{
+  "name": "Road Safety Heroes",
+  "description": "An interactive road safety learning website teaching Class 6 students how to stay safe on Indian roads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
